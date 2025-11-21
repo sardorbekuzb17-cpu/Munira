@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KorrStopNavoi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated background elements -->
+    <div class="background-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>KorrStopNavoi</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#about">Sayt haqida</a></li>
+                <li><a href="#process">Korrupsiya jaroyoni</a></li>
+                <li><a href="#fight">Kurashish</a></li>
+                <li><a href="#contact">Bog'lanish</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">KorrStopNavoi</h1>
+            <h2>Korrupsiyaga qarshi kurashish - har birimizning vazifamiz</h2>
+            <p>Korrupsiya jamiyatning rivojlanishini to'sqinlik qiladi. Birgalikda toza kelajak yaratamiz!</p>
+            <button class="cta-button">Batafsil ma'lumot</button>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Sayt haqida</h2>
+            <p>Ushbu veb-sayt korrupsiyani aniqlash, uning turli shakllarini tushuntirish va korrupsiyaga qarshi
+                kurashish usullari haqida ma'lumot berishni maqsad qilgan.</p>
+
+            <!-- Diagrammalar bo'limi -->
+            <div class="charts-section">
+                <h3>Navoiy viloyati tumanlari bo'yicha statistika</h3>
+                <p class="chart-description">Quyidagi diagrammada navoiy viloyatining barcha tumanlari va shaharlari
+                    bo'yicha korrupsiya xabarlari statistikasi ko'rsatilgan. Har bir tuman yoki shahar uchun qabul
+                    qilingan anonim murojaatlar soni real vaqtda yangilanadi.</p>
+
+                <div class="charts-grid">
+                    <!-- Pie Chart: Navoiy viloyati tumanlari -->
+                    <div class="chart-container">
+                        <canvas id="navoiyDistrictsChart" role="img"
+                            aria-label="Navoiy viloyati 12 ta tumanini ko'rsatuvchi doira diagramma"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Korrupsiya Indeksi -->
+            <div class="corruption-index-section">
+                <h3>📊 Korrupsiya indeksi</h3>
+                <p class="index-description">Har soha bo'yicha real vaqtda ko'rsatkich. indeks dinamik tarzda o'zgaradi
+                    — foydalanuvchi murojaatlariga qarab.</p>
+
+                <div class="index-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sektor</th>
+                                <th>Indeks</th>
+                                <th>Oxirgi o'zgarish</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corruption-index-tbody">
+                            <tr>
+                                <td>Ta'lim</td>
+                                <td><span class="index-value high">72%</span></td>
+                                <td><span class="change-up">↑ 15%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tibbiyot</td>
+                                <td><span class="index-value critical">89%</span></td>
+                                <td><span class="change-up">↑ 6%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Soliq</td>
+                                <td><span class="index-value medium">55%</span></td>
+                                <td><span class="change-down">↓ 12%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Transport</td>
+                                <td><span class="index-value high">68%</span></td>
+                                <td><span class="change-up">↑ 8%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Qurilish</td>
+                                <td><span class="index-value high">75%</span></td>
+                                <td><span class="change-up">↑ 3%</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Indeks maqsadi -->
+                <div class="index-purpose">
+                    <h4>📌 Indeks maqsadi</h4>
+                    <ul class="purpose-list">
+                        <li>Har bir sektor va hudud bo'yicha korrupsiya holatlari darajasini raqamli ko'rsatish.</li>
+                        <li>Foydalanuvchilarga tezkor vizual ma'lumot berish.</li>
+                        <li>Analitik va jamoatchilik nazoratini kuchaytirish.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- AI Yurist Maslahatchi -->
+            <div class="ai-lawyer-section">
+                <h3>🤖 Ai yurist maslahatchi</h3>
+                <p class="ai-description">Sun'iy intellekt yordamida bepul yuridik maslahat oling. Savollaringizni
+                    bering va darhol javob oling.</p>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="bot-message">
+                            <strong>AI yurist:</strong> Assalomu alaykum! men sizga yuridik maslahat berishga tayyorman.
+                            Korrupsiya yoki huquqiy masalalar bo'yicha savolingiz bormi?
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <textarea id="user-question" rows="3" placeholder="Savolingizni yozing..."
+                            class="chat-input"></textarea>
+                        <button id="send-question" class="chat-send-btn">📤 Yuborish</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Fake Detection -->
+            <div class="fake-detection-section">
+                <h3>🔍 AI fake detection - soxta aniqlash</h3>
+                <p class="detection-description">Rasm yoki videoning haqiqiyligini tekshiring. Sun'iy intellekt
+                    yordamida deepfake va manipulyatsiya qilingan kontentni aniqlang.</p>
+
+                <div class="detection-container">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">📤</div>
+                        <p>Rasm yoki video yuklang</p>
+                        <input type="file" id="detection-file" accept="image/*,video/*" style="display: none;">
+                        <button class="upload-btn" onclick="document.getElementById('detection-file').click()">Fayl
+                            tanlash</button>
+                    </div>
+
+                    <div class="detection-result" id="detection-result" style="display: none;">
+                        <h4>Tahlil natijasi:</h4>
+                        <div class="result-content">
+                            <div class="authenticity-score">
+                                <div class="score-circle" id="score-circle">
+                                    <span id="score-value">0%</span>
+                                </div>
+                                <p id="score-label">Haqiqiylik darajasi</p>
+                            </div>
+                            <div class="result-details" id="result-details">
+                                <p>Tahlil qilinmoqda...</p>
+                            </div>
+                        </div>
+                        <button class="reset-btn" id="reset-detection">Yangi tahlil</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blockchain Dalil Saqlash -->
+            <div class="blockchain-section">
+                <h3>🔗 Blockchain bilan dalilni saqlash</h3>
+                <p class="blockchain-description">Har bir yuborilgan video/foto dalil o'zgartirilmaydigan formatda
+                    blockchain tizimida saqlanadi. Isbot sifatida foydalanish mumkin.</p>
+
+                <div class="blockchain-container">
+                    <div class="blockchain-info">
+                        <div class="info-card">
+                            <div class="info-icon">🔒</div>
+                            <h4>O'zgarmas saqlash</h4>
+                            <p>dalillar blockchain da saqlanadi va hech kim o'zgartira olmaydi</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">✅</div>
+                            <h4>Isbot sifatida</h4>
+                            <p>Har bir dalil uchun noyob hash kod beriladi</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">⏰</div>
+                            <h4>Vaqt belgisi</h4>
+                            <p>Aniq sana va vaqt bilan saqlanadi</p>
+                        </div>
+                    </div>
+
+                    <div class="blockchain-upload">
+                        <h4>Dalil yuklash</h4>
+                        <form id="blockchain-form">
+                            <div class="form-group">
+                                <label for="blockchain-file">📎 Rasm yoki video yuklang:</label>
+                                <input type="file" id="blockchain-file" accept="image/*,video/*" required
+                                    class="file-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="blockchain-description">📝 Tavsif:</label>
+                                <textarea id="blockchain-description" rows="3"
+                                    placeholder="Dalil haqida qisqacha ma'lumot..." required></textarea>
+                            </div>
+                            <button type="submit" class="blockchain-btn">🔗 Blockchainga saqlash</button>
+                        </form>
+
+                        <div class="blockchain-result" id="blockchain-result" style="display: none;">
+                            <h4>✅ Dalil saqlandi!</h4>
+                            <div class="hash-info">
+                                <p><strong>Hash ID:</strong></p>
+                                <code id="hash-code">0x...</code>
+                                <button class="copy-btn" onclick="copyHash()">📋 Nusxa olish</button>
+                            </div>
+                            <p class="hash-note">Bu hash kodni saqlang - dalilni tekshirish uchun kerak bo'ladi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rag'batlantirish tizimi -->
+            <div class="reward-section">
+                <h3>💰 Rag'batlantirish Tizimi</h3>
+                <p class="reward-description">Korrupsiya holatlarini aniqlagan va dalil bilan taqdim etgan shaxslarga
+                    davlat tomonidan mukofot beriladi.</p>
+
+                <div class="reward-container">
+                    <div class="reward-info">
+                        <div class="reward-card">
+                            <div class="reward-icon">🏆</div>
+                            <h4>Mukofot summasi</h4>
+                            <p class="reward-amount">5 - 50 BMH</p>
+                            <p class="reward-note">Holat og'irligiga qarab</p>
+                        </div>
+                        <div class="reward-card">
+                            <div class="reward-icon">🔒</div>
+                            <h4>Maxfiylik</h4>
+                            <p>Shaxsingiz to'liq maxfiy saqlanadi</p>
+                        </div>
+                        <div class="reward-card">
+                            <div class="reward-icon">⚖️</div>
+                            <h4>Huquqiy himoya</h4>
+                            <p>Qonun tomonidan himoyalanasiz</p>
+                        </div>
+                    </div>
+
+                    <div class="reward-details">
+                        <h4>📋 Mukofot olish shartlari:</h4>
+                        <ul class="reward-list">
+                            <li>Korrupsiya faktini aniq dalillar bilan taqdim etish</li>
+                            <li>Ma'lumotlar to'g'ri va tekshirilgan bo'lishi kerak</li>
+                            <li>Holat rasmiy tekshiruvdan o'tishi va tasdiqlanishi</li>
+                            <li>Aybdor shaxslar javobgarlikka tortilishi</li>
+                        </ul>
+
+                        <div class="bmh-info">
+                            <p><strong>BMH (Belgilangan Minimal Haq):</strong></p>
+                            <p class="bmh-amount">1 BMH = 340,000 so'm (2025 yil)</p>
+                            <p class="bmh-example">Masalan: 10 BMH = 3,400,000 so'm</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Korrupsiya sohalari bo'limi -->
+            <div class="corruption-categories-placeholder"></div>
+
+            <!-- Anonim so'rovnoma formasi -->
+            <div class="anonymous-form-section">
+                <h3>Anonim so'rovnoma yuborish</h3>
+                <p>Korrupsiya haqida anonim xabar bering. Ma'lumotlaringiz maxfiy saqlanadi.</p>
+
+                <form id="anonymous-report-form">
+                    <div class="form-group">
+                        <label for="district-select">Tuman tanlang:</label>
+                        <select id="district-select" required>
+                            <option value="">-- Tumanni tanlang --</option>
+                            <option value="0">Navoiy shahri (15)</option>
+                            <option value="1">Zarafshon shahri (12)</option>
+                            <option value="2">Karmana tumani (10)</option>
+                            <option value="3">Qiziltepa tumani (8)</option>
+                            <option value="4">Xatirchi tumani (7)</option>
+                            <option value="5">Navbahor tumani (9)</option>
+                            <option value="6">Nurota tumani (6)</option>
+                            <option value="7">Tomdi tumani (8)</option>
+                            <option value="8">Uchquduq tumani (11)</option>
+                            <option value="9">Konimex tumani (5)</option>
+                            <option value="10">Qizilqum tumani (4)</option>
+                            <option value="11">Zarafshon tumani (5)</option>
+                            <option value="12">G'ozg'on (35)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anonymous-message">Xabar matni:</label>
+                        <textarea id="anonymous-message" rows="5"
+                            placeholder="Korrupsiya haqida batafsil ma'lumot yozing..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Yuborish</button>
+                </form>
+            </div>
+
+            <!-- Korrupsiya sohalari bo'limi -->
+            <div class="corruption-categories">
+                <h2>🛡️ Korrupsiyaga qarshi anonim ariza platformasi</h2>
+                <h3>Turli sohalarda</h3>
+
+                <div class="categories-grid">
+                    <!-- 1 -->
+                    <div class="category-card">
+                        <h4>1️⃣ Davlat xizmatlari va hujjatlash</h4>
+                        <p><strong>Ushbu bo'limga yuboriladigan murojaatlar:</strong></p>
+                        <ul>
+                            <li>Pasport / ID karta olishdagi noqonuniy talablar</li>
+                            <li>Ro'yxatdan o'tish (propiska) jarayonidagi pora holatlari</li>
+                            <li>Litsenziya, ruxsatnoma yoki sertifikat olishdagi noqonuniy talablar</li>
+                            <li>Davlat xizmatlari markazidagi noqonuniy to'lovlar</li>
+                        </ul>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="category-card">
+                        <h4>2️⃣ Ta'lim tizimida korrupsiya</h4>
+                        <p><strong>Qamrab oladi:</strong></p>
+                        <ul>
+                            <li>Maktab, kollej va universitetga qabul</li>
+                            <li>Imtihon, test natijalari</li>
+                            <li>O'qituvchilar tomonidan noqonuniy pul yig'ish</li>
+                            <li>Attestatsiya jarayonlari</li>
+                        </ul>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="category-card">
+                        <h4>3️⃣ Sog'liqni saqlash sohasida korrupsiya</h4>
+                        <p><strong>Murojaat qilinadigan holatlar:</strong></p>
+                        <ul>
+                            <li>Shifokorlar tomonidan qo'shimcha to'lov talab qilinishi</li>
+                            <li>Tibbiy komissiyalarda noqonuniy pul</li>
+                            <li>Dori-darmon taqsimotida qonunbuzarlik</li>
+                            <li>Nogironlik belgilashda manfaatparastlik</li>
+                        </ul>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="category-card">
+                        <h4>4️⃣ Huquqni muhofoza qilish & adliya</h4>
+                        <p><strong>Qamrab oladi:</strong></p>
+                        <ul>
+                            <li>YPX xodimlarining noqonuniy talab qilishi</li>
+                            <li>Sud jarayonlari bilan bog'liq manfaat evaziga hal qilish</li>
+                            <li>Tergov organlari tomonidan noqonuniy bosim yoki pora</li>
+                            <li>Jarimalar va protokollardagi korrupsiya</li>
+                        </ul>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="category-card">
+                        <h4>5️⃣ Qurilish va arxitiktura</h4>
+                        <p><strong>Murojaat turlari:</strong></p>
+                        <ul>
+                            <li>Qurilish ruxsatnomasini olishdagi noqonuniy to'lovlar</li>
+                            <li>Yer ajratish jarayonidagi adolatsizlik</li>
+                            <li>Loyiha tasdiqlashdagi noqonuniy talab</li>
+                            <li>Nazorat va tekshiruvdagi pora</li>
+                        </ul>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="category-card">
+                        <h4>6️⃣ Yer va kadastr sohasida korrupsiya</h4>
+                        <p><strong>Ushbu bo'limga tushadi:</strong></p>
+                        <ul>
+                            <li>Yer ajratishdagi qonunbuzarliklar</li>
+                            <li>Kadastr hujjatlari olishdagi pora</li>
+                            <li>Mulkni ro'yxatdan o'tkazishda noqonuniy talablar</li>
+                            <li>Uy-joy ajratishdagi adolatsizlik</li>
+                        </ul>
+                    </div>
+
+                    <!-- 7 -->
+                    <div class="category-card">
+                        <h4>7️⃣ Transport va yo'l-qo'yilma</h4>
+                        <p><strong>Qamraydi:</strong></p>
+                        <ul>
+                            <li>Haydovchilik guvohnomasi olishdagi qonunbuzarliklar</li>
+                            <li>Avtomobil ro'yxatdan o'tishi</li>
+                            <li>Yo'l-patrul xizmati bilan bog'liq noqonuniy to'lovlar</li>
+                            <li>Texnik ko'rikdagi korrupsiya</li>
+                        </ul>
+                    </div>
+
+                    <!-- 8 -->
+                    <div class="category-card">
+                        <h4>8️⃣ Soliq va bojxona</h4>
+                        <p><strong>Murojaatlar:</strong></p>
+                        <ul>
+                            <li>Soliq tekshiruvidagi noqonuniy talablar</li>
+                            <li>Bojxona xodimlari tomonidan noqonuniy "tezlashtirilgan xizmat" taklifi</li>
+                            <li>Tovar o'tkazishdagi noqonuniy to'siqlar</li>
+                        </ul>
+                    </div>
+
+                    <!-- 9 -->
+                    <div class="category-card">
+                        <h4>9️⃣ Energetika va kommunal xizmatlar</h4>
+                        <p><strong>Qamrov:</strong></p>
+                        <ul>
+                            <li>Elektr/gaz ulanishi uchun noqonuniy talablar</li>
+                            <li>Hisoblagichni almashtirish yoki o'tkazishda pora</li>
+                            <li>Texnik xodimlar tomonidan noqonuniy to'lov</li>
+                        </ul>
+                    </div>
+
+                    <!-- 10 -->
+                    <div class="category-card">
+                        <h4>🔟 IJTIMOIY himoya</h4>
+                        <p><strong>Murojaatlar:</strong></p>
+                        <ul>
+                            <li>Nafaqa olishdagi adolatsizlik</li>
+                            <li>Yordam pullari taqsimotidagi noqonuniy holatlar</li>
+                            <li>Uy-joy ajratishda korrupsiya</li>
+                            <li>Ijtimoiy komissiyalar faoliyatidagi shaffoflik muammolari</li>
+                        </ul>
+                    </div>
+
+                    <!-- 11 -->
+                    <div class="category-card">
+                        <h4>1️⃣1️⃣ QISHLOQ xo'jaligi</h4>
+                        <p><strong>Ko'rinishlari:</strong></p>
+                        <ul>
+                            <li>Subsidiyalar taqsimoti</li>
+                            <li>Yer ajratish</li>
+                            <li>Qishloq xo'jaligi texnikasidan foydalanishda adolatsizlik</li>
+                            <li>Paxta/bug'doy rejalari bilan bog'liq korrupsiya</li>
+                        </ul>
+                    </div>
+
+                    <!-- 12 -->
+                    <div class="category-card">
+                        <h4>1️⃣2️⃣ Biznis va tadbirkorlik</h4>
+                        <p><strong>Murojaatlar:</strong></p>
+                        <ul>
+                            <li>Tekshiruv va reydlar paytidagi bosim</li>
+                            <li>Litsenziya/ruxsatnomalar olishdagi qonunbuzarlik</li>
+                            <li>Davlat tenderlarida manfaatlar to'qnashuvi</li>
+                        </ul>
+                    </div>
+
+                    <!-- 13 -->
+                    <div class="category-card">
+                        <h4>1️⃣3️⃣ Ekologiya va tabiiy resurslar</h4>
+                        <p><strong>Qamrab oladi:</strong></p>
+                        <ul>
+                            <li>Ruxsatlarsiz qurilishda noqonuniy kelishuvlar</li>
+                            <li>Suv resurslaridan foydalanishdagi adolatsizlik</li>
+                            <li>O'rmon resurslarining noqonuniy ajratilishi</li>
+                        </ul>
+                    </div>
+
+                    <!-- 14 -->
+                    <div class="category-card">
+                        <h4>1️⃣4️⃣ HARBIY soha</h4>
+                        <p><strong>Murojaat qilinadi:</strong></p>
+                        <ul>
+                            <li>Harbiy xizmatdan "ozod qilish" uchun noqonuniy to'lovlar</li>
+                            <li>Harbiy tibbiy komissiya</li>
+                            <li>Qorovullik o'rinlari uchun noqonuniy takliflar</li>
+                        </ul>
+                    </div>
+
+                    <!-- 15 -->
+                    <div class="category-card">
+                        <h4>1️⃣5️⃣ BANK va moliya</h4>
+                        <p><strong>Korrupsiya ko'rinishlari:</strong></p>
+                        <ul>
+                            <li>Kredit ajratishda adolatsizlik</li>
+                            <li>Bank xodimlarining noqonuniy takliflari</li>
+                            <li>Moliyaviy tekshiruv organlaridagi pora</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>Global</h3>
+                    <p>Korrupsiya dunyoning barcha mamlakatlarida mavjud</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Ta'sir</h3>
+                    <p>Rivojlanayotgan mamlakatlarda korrupsiya iqtisodiy rivojlanishni 50% kamaytiradi</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Yechim</h3>
+                    <p>Shaffoflik va javobgarlik korrupsiyaga qarshi eng samarali vositalardir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- New section for corruption process with animations -->
+    <section id="process" class="process">
+        <div class="container">
+            <h2>Korrupsiya jaroyoni</h2>
+
+            <!-- Flowchart diagramma -->
+            <div class="flowchart-container">
+                <h3>Xabar Berish Jarayoni</h3>
+                <div class="flowchart">
+                    <div class="flow-step" data-step="1">
+                        <div class="step-icon">1</div>
+                        <h4>Aniqlash</h4>
+                        <p>Korrupsiya faktini kuzatish</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-step" data-step="2">
+                        <div class="step-icon">2</div>
+                        <h4>Hujjatlash</h4>
+                        <p>Dalillarni yig'ish</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-step" data-step="3">
+                        <div class="step-icon">3</div>
+                        <h4>Xabar berish</h4>
+                        <p>Rasmiy ariza topshirish</p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-step" data-step="4">
+                        <div class="step-icon">4</div>
+                        <h4>Tekshiruv</h4>
+                        <p>Rasmiy tekshiruv jarayoni</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="process-content">
+                <div class="process-description">
+                    <p>Korrupsiya jaroyoni haqida ma'lumot berish va uni hujjatlarga oshirish:</p>
+                    <ul>
+                        <li class="animated-item">Korrupsiya faktlarini aniqlash</li>
+                        <li class="animated-item">Hujjatlarni yig'ish va tahlil qilish</li>
+                        <li class="animated-item">Video va rasmlarni saqlash</li>
+                        <li class="animated-item">Taqdim etish va tekshiruvga topshirish</li>
+                    </ul>
+                </div>
+                <div class="process-form">
+                    <h3>Hujjatlar yuklash</h3>
+                    <form id="evidence-form">
+                        <input type="text" placeholder="Ismingiz" required>
+                        <input type="email" placeholder="Telefon raqamingiz" required>
+                        <textarea placeholder="Korrupsiya haqida tavsif" required></textarea>
+                        <div class="file-upload">
+                            <label for="evidence-file">📎 Rasm, video yoki audio yuklang:</label>
+                            <input type="file" id="evidence-file" accept="image/*,video/*,audio/*" multiple>
+                            <p class="file-hint">Bir nechta fayl yuklashingiz mumkin (rasm, video, audio)</p>
+                        </div>
+                        <button type="submit">Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fight" class="fight">
+        <div class="container">
+            <h2>Korrupsiyaga qarshi kurashish</h2>
+            <div class="fight-strategies">
+                <div class="strategy">
+                    <h3>Shaffoflik</h3>
+                    <p>Davlat tizimida ochiqlik va hisob qaydnomalarning shaffofligi</p>
+                </div>
+                <div class="strategy">
+                    <h3>Ta'lim</h3>
+                    <p>Fuqarolarni korrupsiya xavfli ekanligi haqida ma'lumot berish</p>
+                </div>
+                <div class="strategy">
+                    <h3>Institutlar</h3>
+                    <p>Kuchli institutlar va nazorat tizimlarini yaratish</p>
+                </div>
+                <div class="strategy">
+                    <h3>Texnologiyalar</h3>
+                    <p>Raqamli tizimlar orqali korrupsiya imkoniyatlarini kamaytirish</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Bog'lanish</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Biz bilan bog'laning</h3>
+                    <p>Agar sizda korrupsiya haqida ma'lumot bo'lsa yoki savolingiz bo'lsa, biz bilan bog'laning.</p>
+                    <ul>
+                        <li>Email: info@korrupsiyaga-qarshi.uz</li>
+                        <li>Telefon: +998 71 123 45 67</li>
+                        <li>Manzil: Navoiy viloyati</li>
+                    </ul>
+                </div>
+                <div class="report-form">
+                    <h3>Korrupsiya haqida xabar berish</h3>
+                    <form id="corruption-report">
+                        <input type="text" placeholder="Ismingiz" required>
+                        <input type="email" placeholder="Email manzilingiz" required>
+                        <textarea placeholder="Xabar matni" required></textarea>
+                        <button type="submit">Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 KorrStopNavoi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
